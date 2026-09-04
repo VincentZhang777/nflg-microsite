@@ -24,6 +24,9 @@ import {
   Wrap,
 } from '../components/ui';
 
+const HERO_SUB =
+  'Green building-material processing and recycling — mixing plants, crushing, sand making and solid-waste solutions, engineered as one connected system.';
+
 // ------------------------------------------------------------- showcase -----
 const SLIDES = PRODUCT_LINES.slice(0, 6);
 
@@ -108,19 +111,20 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
                 {BRAND.wordmarkB} · Since {BRAND.founded} · {BRAND.stock}
               </Kicker>
 
-              <h1 className="mt-6 font-display uppercase leading-[0.86] tracking-tight">
-                <span className="block text-[15vw] text-outline sm:text-7xl md:text-8xl">GREEN</span>
-                <span className="mt-1 block text-[15vw] text-white sm:text-7xl md:text-8xl">
-                  MATERIAL
+              <h1 className="mt-6 font-display uppercase leading-[0.9] tracking-tight">
+                <span className="block text-[11vw] text-outline sm:text-6xl md:text-7xl lg:text-8xl">
+                  THE NEW FUTURE
                 </span>
-                <span className="mt-1 block text-[15vw] text-white sm:text-7xl md:text-8xl">
+                <span className="mt-1 block text-[11vw] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+                  OF MATERIAL
+                </span>
+                <span className="mt-1 block text-[11vw] text-white sm:text-6xl md:text-7xl lg:text-8xl">
                   PROCESSING<span className="text-brand-orange">.</span>
                 </span>
               </h1>
 
               <p className="mt-7 max-w-lg text-sm leading-relaxed text-gray-300 md:text-[15px]">
-                {BRAND.subhead} From mixing plants to crushing, sand making and solid-waste
-                recycling — engineered, commissioned and serviced as one system.
+                {HERO_SUB}
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">

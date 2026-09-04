@@ -1,7 +1,48 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CONTACT, DROPDOWN, HEADER_NAV } from '../content/data';
+import { CONTACT, DROPDOWN, HEADER_NAV, PRODUCT_LINES, SOLUTIONS } from '../content/data';
 import { audio } from '../utils/audio';
 import { cx } from './ui';
+
+// Entries for the live-preview mega menu: each row pairs a label with its hero image.
+interface MegaEntry {
+  label: string;
+  to: string;
+  id: string;
+  code: string;
+  image: string;
+  tagline: string;
+}
+
+const MEGA_ENTRIES: MegaEntry[] = [
+  ...DROPDOWN.equipment.map((it) => {
+    const id = it.to.split('/').pop() || '';
+    const p = PRODUCT_LINES.find((x) => x.id === id);
+    return {
+      label: it.label,
+      to: it.to,
+      id,
+      code: p?.code || '—',
+      image: p?.image || '',
+      tagline: p?.tagline || '',
+    };
+  }),
+  ...DROPDOWN.solutions.map((it, i) => {
+    const id = it.to.split('/').pop() || '';
+    const s = SOLUTIONS.find((x) => x.id === id);
+    return {
+      label: it.label,
+      to: it.to,
+      id,
+      code: `S0${i + 1}`,
+      image: s?.image || '',
+      tagline: s?.tagline || '',
+    };
+  }),
+];
+
+const megaCodes: Record<string, string> = {
+  concrete: '01', asphalt: '02', 'dry-mortar': '03', sand: '04', mobile: '05', static: '06',
+};
 
 export function getRoute(): string {
   const h = window.location.hash.replace(/^#\/?/, '').toLowerCase();
@@ -14,6 +55,7 @@ export const Header = ({ onEnquire }: { onEnquire: () => void }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mega, setMega] = useState(false);
   const [mobileSub, setMobileSub] = useState(false);
+  const [active, setActive] = useState<string>(MEGA_ENTRIES[0]?.to || '');
   const megaRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
 
@@ -62,29 +104,39 @@ export const Header = ({ onEnquire }: { onEnquire: () => void }) => {
     closeTimer.current = window.setTimeout(() => setMega(false), 160);
   };
 
-  const megaItem = (label: string, to: string, key: string, code?: string) => (
+  const activeEntry = MEGA_ENTRIES.find((it) => it.to === active) || MEGA_ENTRIES[0];
+
+  const row = (it: MegaEntry, small = false) => (
     <a
-      key={key}
-      href={to}
-      onMouseEnter={() => audio.playHover()}
+      key={it.to}
+      href={it.to}
+      onMouseEnter={() => {
+        audio.playHover();
+        setActive(it.to);
+      }}
       onClick={() => audio.playClick()}
-      className="interactive group flex min-h-[44px] items-center gap-3 rounded-md px-4 text-left text-[15px] font-medium text-gray-200 transition-colors duration-150 hover:bg-white/[0.06] hover:text-white"
-    >
-      {code && (
-        <span className="w-6 shrink-0 font-mono text-[11px] text-white/30 group-hover:text-brand-orange">
-          {code}
-        </span>
+      className={cx(
+        'interactive group flex items-center gap-2.5 rounded-lg text-left transition-all duration-200',
+        small ? 'min-h-[38px] px-3' : 'min-h-[46px] px-3',
+        active === it.to
+          ? 'translate-x-1 scale-[1.02] bg-white/[0.09] text-white shadow-[0_0_0_1px_rgba(208,16,32,0.4)]'
+          : 'text-gray-300 hover:bg-white/[0.05] hover:text-white'
       )}
-      <span className="flex-1 leading-snug">{label}</span>
-      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 -translate-x-1 text-white/20 transition-all duration-200 group-hover:translate-x-0 group-hover:text-brand-orange" fill="none" stroke="currentColor" strokeWidth={2}>
+    >
+      <span
+        className={cx(
+          'w-7 shrink-0 font-mono text-[10px] transition-colors',
+          active === it.to ? 'text-brand-orange' : 'text-white/30 group-hover:text-brand-orange'
+        )}
+      >
+        {it.code}
+      </span>
+      <span className={cx('flex-1 leading-snug font-medium', small ? 'text-[12.5px]' : 'text-[14.5px]')}>{it.label}</span>
+      <svg viewBox="0 0 24 24" className={cx('h-4 w-4 shrink-0 transition-all duration-200', active === it.to ? 'translate-x-0 text-brand-orange' : '-translate-x-1 text-white/25 group-hover:translate-x-0 group-hover:text-brand-orange')} fill="none" stroke="currentColor" strokeWidth={2}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
       </svg>
     </a>
   );
-
-  const megaCodes: Record<string, string> = {
-    concrete: '01', asphalt: '02', 'dry-mortar': '03', sand: '04', mobile: '05', static: '06',
-  };
 
   return (
     <>
@@ -152,39 +204,64 @@ export const Header = ({ onEnquire }: { onEnquire: () => void }) => {
               {/* panel */}
               <div
                 className={cx(
-                  'absolute left-0 top-full z-[95] mt-2 w-[680px] origin-top-left overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a]/95 shadow-2xl backdrop-blur-2xl transition-all duration-200',
+                  'absolute left-0 top-full z-[95] mt-2 w-[min(900px,calc(100vw-330px))] origin-top-left overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a]/95 shadow-2xl backdrop-blur-2xl transition-all duration-200',
                   mega ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none -translate-y-2 opacity-0'
                 )}
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-orange/70 to-transparent" />
-                <div className="grid grid-cols-[1.15fr_0.85fr]">
-                  {/* Equipment */}
-                  <div className="p-3">
-                    <div className="px-4 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
+                <div className="flex">
+                  {/* Left: clickable rows */}
+                  <div className="w-[330px] shrink-0 p-3">
+                    <div className="px-3 pb-1.5 pt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
                       Equipment
                     </div>
-                    <div className="grid grid-cols-1 gap-0.5">
-                      {DROPDOWN.equipment.map((it) =>
-                        megaItem(it.label, it.to, it.to, megaCodes[it.to.split('/').pop() || ''])
-                      )}
-                    </div>
-                  </div>
-                  {/* Solutions */}
-                  <div className="border-l border-white/10 bg-black/20 p-3">
-                    <div className="px-4 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
+                    <div className="flex flex-col gap-0.5">{MEGA_ENTRIES.slice(0, 6).map((it) => row(it))}</div>
+                    <div className="px-3 pb-1.5 pt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
                       Solutions
                     </div>
-                    <div className="flex flex-col gap-0.5">
-                      {DROPDOWN.solutions.map((it, i) =>
-                        megaItem(it.label, it.to, it.to, `S0${i + 1}`)
-                      )}
-                    </div>
-                    <div className="mx-4 mt-2 border-t border-white/10 pt-4">
-                      <a
-                        href="#/products"
-                        className="interactive block text-[13px] text-white/50 transition-colors hover:text-brand-orange"
+                    <div className="flex flex-col gap-0.5">{MEGA_ENTRIES.slice(6).map((it) => row(it, true))}</div>
+                  </div>
+
+                  {/* Right: live hero-image preview */}
+                  <div className="relative min-h-[400px] flex-1 overflow-hidden border-l border-white/10 bg-[radial-gradient(120%_150%_at_15%_0%,rgba(208,16,32,0.10),transparent_62%)]">
+                    {MEGA_ENTRIES.map((it) => (
+                      <div
+                        key={it.to}
+                        className={cx(
+                          'absolute inset-0 flex items-center justify-center p-8 transition-opacity duration-300',
+                          active === it.to ? 'opacity-100' : 'pointer-events-none opacity-0'
+                        )}
                       >
-                        Browse all systems →
+                        <img
+                          src={it.image}
+                          alt={it.label}
+                          className="h-44 w-full object-contain md:h-52"
+                          style={{ filter: 'drop-shadow(0 26px 30px rgba(0,0,0,0.6))' }}
+                        />
+                      </div>
+                    ))}
+
+                    {/* caption */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 border-t border-white/10 bg-black/35 px-6 py-4 backdrop-blur-sm">
+                      <div className="min-w-0">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-orange">
+                          {activeEntry.code} · hover to preview
+                        </div>
+                        <div className="mt-1 truncate font-display text-xl uppercase tracking-wide text-white">
+                          {activeEntry.label}
+                        </div>
+                        <p className="mt-0.5 truncate text-xs text-gray-400">{activeEntry.tagline}</p>
+                      </div>
+                      <a
+                        href={activeEntry.to}
+                        onMouseEnter={() => audio.playHover()}
+                        onClick={() => audio.playClick()}
+                        className="interactive hidden shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:border-brand-orange hover:text-brand-orange md:inline-flex"
+                      >
+                        View
+                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
+                        </svg>
                       </a>
                     </div>
                   </div>
