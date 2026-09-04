@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NFLG | Green Building Material Processing & Recycling</title>
+    <meta name="description" content="NFLG — Fujian South Highway Machinery Co., Ltd. Green building material processing & recycling system provider. Concrete, asphalt & dry-mortar mixing plants, aggregate shaping & sand making, mobile & static crushing and screening, solid-waste recycling solutions." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                orange: '#D01020', // NFLG accent orange
+                dark: '#050505',   // Almost black
+                gray: '#1F1F1F'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Anton', 'sans-serif'],
+            },
+            boxShadow: {
+              'glow': '0 0 20px rgba(208, 16, 32, 0.5)',
+              'inner-lg': 'inset 0 0 50px rgba(0,0,0,0.8)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      body, html { margin: 0; padding: 0; background-color: #050505; color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+      ::selection { background: #D01020; color: #fff; }
+      ::-webkit-scrollbar { display: none; }
+      * { scrollbar-width: none; }
+
+      /* Hollow display type */
+      .text-outline {
+        -webkit-text-stroke: 1px rgba(255,255,255,0.14);
+        color: transparent;
+      }
+      .text-outline-orange {
+        -webkit-text-stroke: 1px rgba(208,16,32,0.45);
+        color: transparent;
+      }
+
+      /* Scroll reveal — toggle .in-view on .reveal nodes */
+      .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1); will-change: opacity, transform; }
+      .reveal.in-view { opacity: 1; transform: translateY(0); }
+      .reveal-left { transform: translateX(-34px); }
+      .reveal-right { transform: translateX(34px); }
+      .reveal-left.in-view, .reveal-right.in-view { transform: translateX(0); }
+      .reveal-scale { transform: scale(.96); }
+      .reveal-scale.in-view { transform: scale(1); }
+
+      /* Fade-in keyframe for hero swaps */
+      .fade-in { animation: fadeIn 1s ease-out forwards; }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+      /* Glow pulse helper */
+      @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 24px rgba(208,16,32,.45); } 50% { box-shadow: 0 0 44px rgba(208,16,32,.8); } }
+      .glow-pulse { animation: pulseGlow 3.2s ease-in-out infinite; }
+
+      /* Dashed technical line draw-in */
+      .tech-grid {
+        background-image:
+          linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+        background-size: 72px 72px;
+      }
+      .no-select { user-select: none; -webkit-user-select: none; }
+    </style>
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/src/index.tsx"></script>
+</body>
+</html>
