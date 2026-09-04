@@ -40,3 +40,7 @@ dist-ssr
 /solgreen.png
 /solwaste.webp
 /static.webp
+
+# Separate projects — not part of the NFLG microsite
+/page2/
+/slam-dunk-premium-basketball-twitter/

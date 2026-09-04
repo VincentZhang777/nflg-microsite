@@ -12,7 +12,7 @@ export const IMG = {
   heroMobile: '/img/hero-mobile.png',
   heroStatic: '/img/hero-static.webp',
   solWaste: '/img/hero-solwaste.webp',
-  solGreen: '/img/hero-solgreen.png',
+  solGreen: '/img/hero-solgreen2.png',
   conc1: '/img/conc-1.webp',
   asph1: '/img/asph-1.webp',
   dry1: '/img/dry-1.jpg',

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   BRAND,
   IMG,
@@ -10,7 +10,6 @@ import {
 } from '../content/data';
 import { audio } from '../utils/audio';
 import {
-  ArrowCircle,
   BgWord,
   DisplayTitle,
   GhostButton,
@@ -23,145 +22,18 @@ import {
   useReveal,
   Wrap,
 } from '../components/ui';
-
-const HERO_SUB =
-  'Quarry rock to aggregate, aggregate to concrete and asphalt, waste back to material — one continuous chain since 1997.';
-
-// ------------------------------------------------------------- showcase -----
-const SLIDES = PRODUCT_LINES.slice(0, 6);
-
-function Showcase() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const slide = SLIDES[i];
-
-  useEffect(() => {
-    if (paused) return;
-    const t = setInterval(() => setI((v) => (v + 1) % SLIDES.length), 4600);
-    return () => clearInterval(t);
-  }, [paused]);
-
-  return (
-    <div
-      className="relative"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      <div className="absolute -inset-3 rounded-[1.4rem] border border-white/8" aria-hidden />
-      <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a] shadow-2xl">
-        {SLIDES.map((s, k) => (
-          <img
-            key={s.id}
-            src={s.image}
-            alt={s.title}
-            loading={k === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 h-full w-full object-contain p-6 transition-all duration-[1200ms] ease-out ${
-              k === i ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        ))}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/25" />
-
-        {/* corner read-out */}
-        <div className="absolute right-4 top-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-white/70">
-          <span className="h-1.5 w-1.5 rounded-full animate-pulse" style={{ backgroundColor: slide.accent }} />
-          System {slide.index} / 06
-        </div>
-
-        {/* caption */}
-        <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-6 md:p-7">
-          <div className="min-w-0">
-            <div className="font-mono text-[10px] uppercase tracking-[0.3em]" style={{ color: slide.accent }}>
-              {slide.code}
-            </div>
-            <h3 className="mt-1.5 font-display text-2xl uppercase leading-none tracking-wide text-white md:text-4xl">
-              {slide.title}
-            </h3>
-            <p className="mt-2 max-w-md truncate text-xs text-gray-300/90 md:text-[13px]">{slide.tagline}</p>
-          </div>
-          <div className="flex shrink-0 gap-2.5">
-            <ArrowCircle dir="prev" onClick={() => setI((v) => (v - 1 + SLIDES.length) % SLIDES.length)} />
-            <ArrowCircle dir="next" onClick={() => setI((v) => (v + 1) % SLIDES.length)} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { VideoHero } from '../components/VideoHero';
 
 // ---------------------------------------------------------------- home -----
 export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
   const reveal = useReveal<HTMLDivElement>();
   const featuredNews = NEWS.slice(0, 3);
+  const milestones = MILESTONES.filter((m) => m.year !== '1980');
 
   return (
     <div ref={reveal}>
       {/* ========================================================== HERO === */}
-      <section className="relative flex min-h-screen flex-col overflow-hidden">
-        <div className="absolute inset-0 tech-grid opacity-70" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(208,16,32,0.10),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(0,0,0,0.9),transparent_60%)]" />
-        <BgWord className="right-[-2%] top-16 text-[30vw] opacity-[0.05] md:text-[18rem]">NFLG</BgWord>
-
-        <Wrap className="relative z-10 flex flex-1 flex-col justify-center pb-16 pt-32 md:pt-36">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
-            {/* Copy */}
-            <div className="fade-in">
-              <Kicker>
-                {BRAND.wordmarkB} · Since {BRAND.founded} · {BRAND.stock}
-              </Kicker>
-
-              <h1 className="mt-6 font-display uppercase leading-[0.9] tracking-tight">
-                <span className="block text-[15vw] text-outline sm:text-7xl md:text-8xl">
-                  FROM ROCK
-                </span>
-                <span className="mt-1 block text-[15vw] text-white sm:text-7xl md:text-8xl">
-                  TO ROAD<span className="text-brand-orange">,</span>
-                </span>
-              </h1>
-
-              <div className="mt-5 flex items-center gap-3">
-                <span className="h-px w-10 bg-brand-orange" />
-                <span className="font-display text-lg uppercase tracking-[0.16em] text-white md:text-2xl">
-                  And back again.
-                </span>
-              </div>
-
-              <p className="mt-7 max-w-lg text-sm leading-relaxed text-gray-300 md:text-[15px]">
-                {HERO_SUB}
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <GlowButton onClick={onEnquire}>Request a quote</GlowButton>
-                <GhostButton href="#/products">Explore systems</GhostButton>
-              </div>
-
-              {/* mini facts */}
-              <div className="mt-12 hidden gap-10 md:flex">
-                {[
-                  ['1000+', 'Plants installed'],
-                  ['70+', 'Countries served'],
-                  ['603280.SH', 'SSE listed 2022'],
-                ].map(([v, l]) => (
-                  <div key={l}>
-                    <div className="font-display text-2xl text-white">{v}</div>
-                    <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-gray-500">{l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Showcase */}
-            <div className="fade-in lg:pl-4">
-              <Showcase />
-              <div className="mt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.24em] text-gray-500">
-                <span>Rotating flagship systems</span>
-                <span className="text-brand-orange">▼ scroll for systems</span>
-              </div>
-            </div>
-          </div>
-        </Wrap>
-      </section>
+      <VideoHero onEnquire={onEnquire} />
 
       {/* ====================================================== STATS BAND === */}
       <section className="border-y border-white/10 bg-black/30">
@@ -175,26 +47,33 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
       </section>
 
       {/* ====================================================== PRODUCTS ===== */}
-      <section className="relative py-24 md:py-32">
+      <section className="relative py-20 md:py-28">
         <Wrap>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Kicker>What we build</Kicker>
-              <DisplayTitle className="mt-5">
-                Six systems.
-                <br />
-                One material <span className="text-brand-orange">loop.</span>
-              </DisplayTitle>
+          <div className="relative">
+            {/* six-product marquee crossing through the heading and the gray paragraph */}
+            <div className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2">
+              <Marquee />
             </div>
-            <Reveal delay={150} className="md:max-w-[16rem] md:text-right">
-              <p className="text-sm leading-relaxed text-gray-400">
-                Engineering mixing, aggregate shaping and crushing, and waste-to-building-material
-                recycling — sold as equipment or as a whole production park.
-              </p>
-            </Reveal>
+
+            <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <Kicker>What we build</Kicker>
+                <DisplayTitle className="mt-5">
+                  Six systems.
+                  <br />
+                  One material <span className="text-brand-orange">loop.</span>
+                </DisplayTitle>
+              </div>
+              <Reveal delay={150} className="md:max-w-[16rem] md:text-right">
+                <p className="text-sm font-bold leading-relaxed text-gray-400">
+                  Engineering mixing, aggregate shaping and crushing, and waste-to-building-material
+                  recycling — sold as equipment or as a whole production park.
+                </p>
+              </Reveal>
+            </div>
           </div>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
             {PRODUCT_LINES.map((p, k) => (
               <a
                 key={p.id}
@@ -203,32 +82,32 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
                 onClick={() => audio.playClick()}
                 className="interactive group relative block overflow-hidden bg-[#0a0a0a] transition-colors duration-300 hover:bg-[#0e0e0e]"
               >
-                <div className="relative aspect-[16/9] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <img
                     src={p.image}
                     alt={p.title}
                     loading="lazy"
-                    className="h-full w-full object-contain p-4 transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]"
+                    className="h-full w-full object-contain p-3 transition-transform duration-[900ms] ease-out group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-black/30" />
                   <span
-                    className="absolute right-4 top-4 font-display text-5xl opacity-25 transition-colors duration-300"
+                    className="absolute right-3 top-3 font-display text-4xl opacity-25 transition-colors duration-300"
                     style={{ color: p.accent }}
                   >
                     {p.index}
                   </span>
-                  <span className="absolute left-4 top-4">
+                  <span className="absolute left-3 top-3">
                     <Pill>{p.code}</Pill>
                   </span>
                 </div>
-                <div className="relative p-6">
-                  <h3 className="font-display text-xl uppercase leading-tight tracking-wide text-white transition-colors duration-300 group-hover:text-brand-orange">
+                <div className="relative p-5">
+                  <h3 className="font-display text-lg uppercase leading-tight tracking-wide text-white transition-colors duration-300 group-hover:text-brand-orange">
                     {p.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-gray-400">{p.tagline}</p>
-                  <div className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-gray-300 transition-colors duration-300 group-hover:text-brand-orange">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-gray-400">{p.tagline}</p>
+                  <div className="mt-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-300 transition-colors duration-300 group-hover:text-brand-orange">
                     View system
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={2}>
+                    <svg viewBox="0 0 24 24" className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12l-7.5 7.5M21 12H3" />
                     </svg>
                   </div>
@@ -313,9 +192,6 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
           </div>
         </Wrap>
       </section>
-
-      {/* ================================================== MARQUEE STRIP ==== */}
-      <Marquee />
 
       {/* ================================================== MEGA PROJECTS ==== */}
       <section className="py-24 md:py-32">
@@ -408,11 +284,18 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-            {MILESTONES.filter((m) => m.year !== '1980')
-              .slice(0, 4)
-              .map((m) => (
-                <div key={m.year} className="group relative bg-[#0a0a0a] p-7">
+          <div className="mt-14 select-none overflow-hidden">
+            <style>{`
+              @keyframes milestoneScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+              .milestone-track { animation: milestoneScroll 45s linear infinite; }
+              .milestone-track:hover { animation-play-state: paused; }
+            `}</style>
+            <div className="milestone-track flex w-max">
+              {[...milestones, ...milestones].map((m, i) => (
+                <div
+                  key={`${m.year}-${i}`}
+                  className="group relative mr-4 w-[300px] shrink-0 border border-white/10 bg-[#0a0a0a] p-7 md:w-[380px]"
+                >
                   <div className="font-display text-6xl text-outline transition-colors duration-300 group-hover:[-webkit-text-stroke-color:rgba(208,16,32,0.7)] md:text-7xl">
                     {m.year}
                   </div>
@@ -420,6 +303,7 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
                   <p className="mt-2 text-xs leading-relaxed text-gray-500">{m.note}</p>
                 </div>
               ))}
+            </div>
           </div>
         </Wrap>
       </section>
@@ -502,11 +386,11 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
 };
 
 // --------------------------------------------------------------- marquee ----
-function Marquee() {
+function Marquee({ ghost = false }: { ghost?: boolean }) {
   const words = ['Concrete', 'Asphalt', 'Sand Making', 'Crushing', 'Mortar', 'Recycling'];
   const row = [...words, ...words];
   return (
-    <div className="relative overflow-hidden border-y border-white/10 bg-black/40 py-5 select-none" aria-hidden>
+    <div className={`relative overflow-hidden select-none ${ghost ? 'py-2' : 'border-y border-white/10 bg-black/40 py-5'}`} aria-hidden>
       <style>{`
         @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
         .marquee-track { animation: marqueeScroll 34s linear infinite; }

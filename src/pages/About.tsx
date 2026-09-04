@@ -7,7 +7,6 @@ import {
   Kicker,
   Pill,
   Reveal,
-  TechRule,
   useReveal,
   Wrap,
 } from '../components/ui';
@@ -199,12 +198,16 @@ export const About = ({ onEnquire }: { onEnquire: () => void }) => {
         <BgWord className="text-[22vw] opacity-[0.05] md:text-[12rem]">NFLG</BgWord>
         <Wrap className="relative">
           <Reveal dir="scale">
-            <div className="font-mono text-[11px] uppercase tracking-[0.4em] text-brand-orange">Culture</div>
-            <h2 className="mx-auto mt-8 max-w-4xl font-display uppercase leading-[1.02] tracking-wide text-white">
+            <div className="font-mono text-sm uppercase tracking-[0.4em] text-brand-orange">Culture</div>
+            <h2 className="mx-auto mt-8 max-w-5xl font-display text-4xl uppercase leading-[1.02] tracking-wide text-white sm:text-5xl md:text-6xl">
               {BRAND.motto}
             </h2>
-            <div className="mx-auto mt-10 max-w-xl">
-              <TechRule>DOING IT RIGHT, EVERY DAY, FOR 30 YEARS</TechRule>
+            <div className="mx-auto mt-10 flex max-w-3xl items-center gap-4">
+              <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/25" />
+              <span className="text-center font-mono text-sm uppercase tracking-[0.3em] text-white/75 sm:text-base md:text-lg">
+                DOING IT RIGHT, EVERY DAY, FOR 30 YEARS
+              </span>
+              <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/25" />
             </div>
             <div className="mt-10 flex justify-center">
               <GlowButton onClick={onEnquire}>Work with NFLG</GlowButton>
