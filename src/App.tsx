@@ -25,7 +25,7 @@ function parseHash(): Parsed {
 }
 
 const PAGE_TITLES: Record<PageKey, string> = {
-  home: 'NFLG | Green Building Material Processing & Recycling',
+  home: 'From Rock to Road | NFLG',
   products: 'Products & Solutions | NFLG',
   solutions: 'Solutions | NFLG',
   about: 'About NFLG | South Road Machinery',

@@ -25,7 +25,7 @@ import {
 } from '../components/ui';
 
 const HERO_SUB =
-  'Green building-material processing and recycling — mixing plants, crushing, sand making and solid-waste solutions, engineered as one connected system.';
+  'Quarry rock to aggregate, aggregate to concrete and asphalt, waste back to material — one continuous chain since 1997.';
 
 // ------------------------------------------------------------- showcase -----
 const SLIDES = PRODUCT_LINES.slice(0, 6);
@@ -112,16 +112,20 @@ export const Home = ({ onEnquire }: { onEnquire: () => void }) => {
               </Kicker>
 
               <h1 className="mt-6 font-display uppercase leading-[0.9] tracking-tight">
-                <span className="block text-[11vw] text-outline sm:text-6xl md:text-7xl lg:text-8xl">
-                  THE NEW FUTURE
+                <span className="block text-[15vw] text-outline sm:text-7xl md:text-8xl">
+                  FROM ROCK
                 </span>
-                <span className="mt-1 block text-[11vw] text-white sm:text-6xl md:text-7xl lg:text-8xl">
-                  OF MATERIAL
-                </span>
-                <span className="mt-1 block text-[11vw] text-white sm:text-6xl md:text-7xl lg:text-8xl">
-                  PROCESSING<span className="text-brand-orange">.</span>
+                <span className="mt-1 block text-[15vw] text-white sm:text-7xl md:text-8xl">
+                  TO ROAD<span className="text-brand-orange">,</span>
                 </span>
               </h1>
+
+              <div className="mt-5 flex items-center gap-3">
+                <span className="h-px w-10 bg-brand-orange" />
+                <span className="font-display text-lg uppercase tracking-[0.16em] text-white md:text-2xl">
+                  And back again.
+                </span>
+              </div>
 
               <p className="mt-7 max-w-lg text-sm leading-relaxed text-gray-300 md:text-[15px]">
                 {HERO_SUB}

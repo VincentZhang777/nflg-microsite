@@ -39,9 +39,9 @@ export const BRAND = {
   legal: 'Fujian South Highway Machinery Co., Ltd.',
   stock: '603280.SH',
   founded: 1997,
-  headline: 'Defining a New Future for Material Processing',
+  headline: 'From rock to road, and back again.',
   subhead:
-    'Green building material processing & recycling system provider — one-stop comprehensive solutions and services.',
+    'Quarry rock to aggregate, aggregate to concrete and asphalt, waste back to material — one continuous chain since 1997.',
   motto: 'Be Professional, Be Specialized, Do Better, Go Further.',
   sectors: ['Material processing', 'Engineering mixing', 'Solid waste treatment'],
 };
