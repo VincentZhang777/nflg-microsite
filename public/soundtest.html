@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NFLG — Sound Test</title>
+<style>
+  body{background:#050505;color:#fff;font-family:Inter,system-ui,'Segoe UI',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;gap:14px}
+  h2{font-weight:600;letter-spacing:.04em;margin:0 0 4px}
+  p.note{color:#9aa;font-size:12px;margin:0 0 22px;text-align:center}
+  button{width:min(320px,86vw);padding:16px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#0a0a0a;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;transition:.18s;text-align:left;display:flex;justify-content:space-between;align-items:center}
+  button:hover{border-color:#ff5500;background:#141414;transform:translateY(-1px)}
+  button:active{transform:scale(.98)}
+  .tag{font-size:11px;padding:3px 8px;border-radius:999px}
+  .on{background:rgba(255,85,0,.18);color:#ff8a5c}.off{background:rgba(255,255,255,.08);color:#8a8}
+  pre{color:#667;font-size:11px;text-align:center;margin-top:18px;max-width:86vw;white-space:pre-wrap}
+</style>
+</head>
+<body>
+  <h2>NFLG 音效试听</h2>
+  <p class="note">点击按钮播放对应音效 · 与站内实现是同一套 WebAudio 合成</p>
+
+  <button id="hover"><span>Hover 悬停音</span><span class="tag on">使用中</span></button>
+  <button id="click"><span>Click 点击音</span><span class="tag off">已静音</span></button>
+  <button id="swoosh"><span>Swoosh 嗖声</span><span class="tag off">未使用</span></button>
+  <button id="success"><span>Success 成功音</span><span class="tag on">使用中</span></button>
+
+  <pre>可在此对比后告诉我保留/调整哪个</pre>
+
+<script>
+let ctx = null;
+const ensure = () => ctx || (ctx = new (window.AudioContext || window.webkitAudioContext)());
+
+// 与 src/utils/audio.ts 完全一致的实现
+function hover(){ const c=ensure(),t0=c.currentTime;
+  const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
+  o.type='triangle'; o.frequency.setValueAtTime(820,t0); o.frequency.exponentialRampToValueAtTime(540,t0+.018);
+  f.type='lowpass'; f.frequency.value=2200; f.Q.value=.8; o.connect(g);g.connect(f);f.connect(c.destination);
+  g.gain.setValueAtTime(.05,t0); g.gain.exponentialRampToValueAtTime(.0004,t0+.05); o.start(t0); o.stop(t0+.06);
+  const n=Math.floor(c.sampleRate*.012),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const ns=c.createBufferSource(); ns.buffer=buf; const nf=c.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=1600;
+  const ng=c.createGain(); ns.connect(nf); nf.connect(ng); ng.connect(c.destination);
+  ng.gain.setValueAtTime(.025,t0); ng.gain.exponentialRampToValueAtTime(.0004,t0+.012); ns.start(t0);
+}
+function click(){ const c=ensure(),t0=c.currentTime;
+  const o=c.createOscillator(),g=c.createGain(); o.connect(g); g.connect(c.destination);
+  o.type='triangle'; o.frequency.setValueAtTime(150,t0); o.frequency.exponentialRampToValueAtTime(.01,t0+.1);
+  g.gain.setValueAtTime(.5,t0); g.gain.exponentialRampToValueAtTime(.001,t0+.1); o.start(t0); o.stop(t0+.1);
+}
+function swoosh(){ const c=ensure(),t0=c.currentTime;
+  const nSize=c.sampleRate*.5; const buf=c.createBuffer(1,nSize,c.sampleRate); const d=buf.getChannelData(0);
+  for(let i=0;i<nSize;i++)d[i]=Math.random()*2-1;
+  const ns=c.createBufferSource(); ns.buffer=buf; const f=c.createBiquadFilter(); f.type='lowpass';
+  f.frequency.setValueAtTime(200,t0); f.frequency.linearRampToValueAtTime(2000,t0+.2); f.frequency.linearRampToValueAtTime(100,t0+.5);
+  const g=c.createGain(); g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.5,t0+.2); g.gain.linearRampToValueAtTime(0,t0+.5);
+  ns.connect(f); f.connect(g); g.connect(c.destination); ns.start(t0);
+}
+function success(){ const c=ensure(),t0=c.currentTime;
+  [523.25,659.25,783.99,1046.50].forEach((fq,i)=>{ const o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination); o.type='sine'; o.frequency.value=fq;
+    const now=t0,delay=i*.05; g.gain.setValueAtTime(0,now+delay); g.gain.linearRampToValueAtTime(.2,now+delay+.05);
+    g.gain.exponentialRampToValueAtTime(.001,now+delay+.8); o.start(now+delay); o.stop(now+delay+.8); });
+}
+
+document.getElementById('hover').onclick=hover;
+document.getElementById('click').onclick=click;
+document.getElementById('swoosh').onclick=swoosh;
+document.getElementById('success').onclick=success;
+</script>
+</body>
+</html>

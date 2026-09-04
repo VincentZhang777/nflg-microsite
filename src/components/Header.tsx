@@ -95,7 +95,6 @@ export const Header = ({ onEnquire }: { onEnquire: () => void }) => {
 
   const megaActive = route === 'products' || route === 'solutions';
   const openMega = () => {
-    audio.playClick();
     window.clearTimeout(closeTimer.current);
     setMega(true);
   };

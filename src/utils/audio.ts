@@ -16,12 +16,18 @@ class AudioManager {
     this.masterGain.connect(this.ctx.destination);
   }
 
-  // Hover: High pitched short blip
+  // Hover: DISABLED (per request — only the original click "thud" is used).
+  // Re-enable by restoring the wooden-tick implementation below this comment.
   playHover() {
+    return;
+  }
+
+  // Click: uses the original hover_v1 sound (sine 400 -> 800 Hz blip).
+  playClick() {
     if (!this.ctx || !this.masterGain) return;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
-    
+
     osc.connect(gain);
     gain.connect(this.masterGain);
 
@@ -34,26 +40,6 @@ class AudioManager {
 
     osc.start();
     osc.stop(this.ctx.currentTime + 0.05);
-  }
-
-  // Click: Thud/Click sound
-  playClick() {
-    if (!this.ctx || !this.masterGain) return;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-
-    osc.connect(gain);
-    gain.connect(this.masterGain);
-
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(150, this.ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.1);
-
-    gain.gain.setValueAtTime(0.5, this.ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.1);
-
-    osc.start();
-    osc.stop(this.ctx.currentTime + 0.1);
   }
 
   // Swoosh: Filtered noise for ball flight
