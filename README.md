@@ -1,7 +1,6 @@
 # NFLG — Green Material Processing & Recycling
 
-A corporate microsite for **Fujian South Highway Machinery Co., Ltd. (NFLG)** — rebuilt from a
-"Slam Dunk" 3D basketball-store template into a multi-page English site, keeping the original's
+A corporate microsite for **Fujian South Highway Machinery Co., Ltd. (NFLG)** -store template into a multi-page English site, keeping the original's
 dark + brand-orange visual language, motion feel and custom cursor.
 
 Stack: Vite · React 19 · TypeScript · GSAP · runtime Tailwind (CDN). No 3D engine, no e-commerce.
